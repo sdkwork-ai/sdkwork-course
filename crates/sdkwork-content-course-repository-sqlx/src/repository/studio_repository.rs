@@ -380,7 +380,7 @@ impl PostgresCourseRepository {
             .await
             .map_err(storage_error)?;
         } else {
-            sqlx::query(
+            let updated = sqlx::query(
                 r#"
                 UPDATE course_catalog
                 SET category_id = $1, title = $2, subtitle = $3, summary = $4,
@@ -392,6 +392,7 @@ impl PostgresCourseRepository {
                     updated_at = $16, updated_by = $17, version = version + 1
                 WHERE id = $18 AND tenant_id = $19 AND author_user_id = $20
                   AND publish_status IN ('draft', 'unpublished') AND deleted_at IS NULL
+                  AND (organization_id = $21 OR $21 = '0')
                 "#,
             )
             .bind(&command.category_id)
@@ -414,9 +415,16 @@ impl PostgresCourseRepository {
             .bind(&course_id)
             .bind(&context.tenant_id)
             .bind(author_user_id)
+            .bind(&context.organization_id)
             .execute(&mut *tx)
             .await
             .map_err(storage_error)?;
+            // The scoped parent update must land before any child rows
+            // are replaced below; a zero-row update means the course is
+            // outside the caller's author/organization scope.
+            if updated.rows_affected() == 0 {
+                return Err(CourseError::not_found("Course not found"));
+            }
         }
 
         // The draft is replaced as a whole so removed chapters, lessons and

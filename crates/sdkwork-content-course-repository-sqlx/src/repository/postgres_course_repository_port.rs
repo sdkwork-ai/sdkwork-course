@@ -407,7 +407,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         avatar_resource_snapshot = $5, profile_links_json = $6, expertise_tags_json = $7,
                         qualification_status = $8, sort_order = $9, status = $10,
                         updated_at = $11, updated_by = $12, version = version + 1
-                    WHERE id = $13 AND tenant_id = $14 AND version = $15 AND deleted_at IS NULL
+                    WHERE id = $13 AND tenant_id = $14 AND version = $15 AND deleted_at IS NULL AND (organization_id = $16 OR $16 = '0')
                     "#
                 )
                 .bind(display_name)
@@ -425,6 +425,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 .bind(&id)
                 .bind(&context.tenant_id)
                 .bind(version)
+                .bind(&context.organization_id)
                 .execute(self.pool())
                 .await
                 .map_err(sqlx_storage_error)?;
@@ -875,10 +876,11 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             // Validate instructor exists if provided
             if let Some(instructor_id) = &command.instructor_id {
                 let instructor_exists = sqlx::query_scalar::<_, bool>(
-                    "SELECT EXISTS(SELECT 1 FROM course_instructor WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL)"
+                    "SELECT EXISTS(SELECT 1 FROM course_instructor WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = '0' OR $3 = '0'))"
                 )
                 .bind(instructor_id)
                 .bind(&context.tenant_id)
+                .bind(&context.organization_id)
                 .fetch_one(self.pool())
                 .await
                 .map_err(sqlx_storage_error)?;
@@ -897,7 +899,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         description = $5, difficulty_level = $6, tags_json = $7,
                         cover_resource_snapshot = $8, updated_at = $9, updated_by = $10,
                         version = version + 1
-                    WHERE id = $11 AND tenant_id = $12 AND deleted_at IS NULL
+                    WHERE id = $11 AND tenant_id = $12 AND deleted_at IS NULL AND (organization_id = $13 OR $13 = '0')
                     "#,
                 )
                 .bind(&command.category_id)
@@ -917,6 +919,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 .bind(&context.actor_id)
                 .bind(course_id)
                 .bind(&context.tenant_id)
+                .bind(&context.organization_id)
                 .execute(self.pool())
                 .await
                 .map_err(sqlx_storage_error)?;
@@ -1104,7 +1107,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_catalog 
                 SET publish_status = 'published', published_at = $1, updated_at = $2, updated_by = $3,
                     version = version + 1
-                WHERE id = $4 AND tenant_id = $5 AND publish_status = 'draft' AND deleted_at IS NULL
+                WHERE id = $4 AND tenant_id = $5 AND publish_status = 'draft' AND deleted_at IS NULL AND (organization_id = $6 OR $6 = '0')
                 "#
             )
             .bind(&now)
@@ -1112,6 +1115,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             .bind(&context.actor_id)
             .bind(&course_id)
             .bind(&context.tenant_id)
+            .bind(&context.organization_id)
             .execute(self.pool())
             .await
             .map_err(sqlx_storage_error)?;
@@ -1177,13 +1181,14 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_catalog 
                 SET publish_status = 'unpublished', updated_at = $1, updated_by = $2,
                     version = version + 1
-                WHERE id = $3 AND tenant_id = $4 AND publish_status = 'published' AND deleted_at IS NULL
+                WHERE id = $3 AND tenant_id = $4 AND publish_status = 'published' AND deleted_at IS NULL AND (organization_id = $5 OR $5 = '0')
                 "#
             )
             .bind(&now)
             .bind(&context.actor_id)
             .bind(&course_id)
             .bind(&context.tenant_id)
+            .bind(&context.organization_id)
             .execute(self.pool())
             .await
             .map_err(sqlx_storage_error)?;
@@ -1283,7 +1288,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_catalog 
                 SET status = 'deleted', deleted_at = $1, deleted_by = $2, updated_at = $3, updated_by = $4,
                     version = version + 1
-                WHERE id = $5 AND tenant_id = $6 AND deleted_at IS NULL
+                WHERE id = $5 AND tenant_id = $6 AND deleted_at IS NULL AND (organization_id = $7 OR $7 = '0')
                 "#
             )
             .bind(&now)
@@ -1292,6 +1297,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             .bind(&context.actor_id)
             .bind(&course_id)
             .bind(&context.tenant_id)
+            .bind(&context.organization_id)
             .execute(self.pool())
             .await
             .map_err(sqlx_storage_error)?;
@@ -2118,7 +2124,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         media_resource_snapshot = $5, mime_type = $6, duration_seconds = $7,
                         sort_order = $8, status = $9, updated_at = $10, updated_by = $11,
                         version = version + 1
-                    WHERE id = $12 AND tenant_id = $13 AND version = $14 AND deleted_at IS NULL
+                    WHERE id = $12 AND tenant_id = $13 AND version = $14 AND deleted_at IS NULL AND (organization_id = $15 OR $15 = '0')
                     "#,
                 )
                 .bind(owner_type)

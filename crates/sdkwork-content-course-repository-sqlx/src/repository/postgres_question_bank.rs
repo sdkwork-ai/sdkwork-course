@@ -249,7 +249,7 @@ async fn write_question(
                 source_type = $13, source_ref = $14, tags_json = $15, wrong_book = $16,
                 wrong_note = $17, status = $18, updated_at = $19, updated_by = $20,
                 version = version + 1
-            WHERE id = $21 AND tenant_id = $22 AND version = $23 AND deleted_at IS NULL
+            WHERE id = $21 AND tenant_id = $22 AND version = $23 AND deleted_at IS NULL AND (organization_id = $24 OR $24 = '0')
             "#,
         )
         .bind(
@@ -330,6 +330,7 @@ async fn write_question(
         .bind(question_id)
         .bind(&context.tenant_id)
         .bind(version)
+        .bind(&context.organization_id)
         .execute(pool)
         .await
         .map_err(sqlx_storage_error)?;
@@ -670,13 +671,14 @@ impl QuestionBankRepository for PostgresCourseRepository {
             r#"
             UPDATE course_question
             SET deleted_at = $1, deleted_by = $2, status = 'deleted', updated_at = $1
-            WHERE id = $3 AND tenant_id = $4 AND deleted_at IS NULL
+            WHERE id = $3 AND tenant_id = $4 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = '0')
             "#,
         )
         .bind(&now)
         .bind(context.actor_id.clone())
         .bind(&question_id)
         .bind(&context.tenant_id)
+        .bind(&context.organization_id)
         .execute(self.pool())
         .await
         .map_err(sqlx_storage_error)?;

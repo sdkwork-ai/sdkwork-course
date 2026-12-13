@@ -24,7 +24,9 @@ fn course_runtime_environment_allows_dev_fallback() -> bool {
         std::env::var("SDKWORK_COURSE_ENVIRONMENT")
             .or_else(|_| std::env::var("SDKWORK_IM_ENVIRONMENT"))
             .or_else(|_| std::env::var("SDKWORK_ENVIRONMENT"))
-            .unwrap_or_else(|_| "development".to_owned())
+            // Fail closed when the environment is unset: the dev fallback
+            // identity must be an explicit opt-in, never the default.
+            .unwrap_or_else(|_| "production".to_owned())
             .to_ascii_lowercase()
             .as_str(),
         "development" | "dev" | "test" | "local"
