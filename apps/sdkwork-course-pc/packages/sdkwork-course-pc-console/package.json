@@ -7,8 +7,7 @@
   "types": "./src/index.ts",
   "dependencies": {
     "@sdkwork/course-backend-sdk": "workspace:*",
-    "lucide-react": "catalog:",
-    "react": "catalog:"
+    "lucide-react": "catalog:"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20.0.0"

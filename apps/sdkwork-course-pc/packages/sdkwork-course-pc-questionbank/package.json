@@ -10,7 +10,6 @@
     "@sdkwork/sdkwork-course-pc-core": "workspace:*",
     "@sdkwork/sdkwork-course-pc-courses": "workspace:*",
     "lucide-react": "catalog:",
-    "react": "catalog:",
     "react-router-dom": "catalog:"
   },
   "peerDependencies": {

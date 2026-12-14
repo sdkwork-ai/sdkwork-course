@@ -19,8 +19,6 @@
     "@sdkwork/utils": "workspace:*",
     "@tanstack/react-query": "^5.0.0",
     "i18next": "^26.1.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "react-i18next": "^17.0.7",
     "zustand": "^5.0.0"
   },
@@ -38,5 +36,9 @@
       "import": "./src/index.ts",
       "default": "./src/index.ts"
     }
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
   }
 }
