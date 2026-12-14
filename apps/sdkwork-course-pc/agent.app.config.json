@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "kind": "agent.app",
+  "app": {
+    "key": "sdkwork-course-pc",
+    "name": "sdkwork-course-pc",
+    "displayName": "SDKWork Course Pc",
+    "description": "Professional online course management platform",
+    "vendor": "SDKWork",
+    "officialWebsiteUrl": "https://sdkwork.com/apps/sdkwork-course",
+    "appType": "APP_REACT",
+    "versionSource": "package.json"
+  },
+  "backend": {
+    "appId": "sdkwork-course",
+    "platform": "WEB",
+    "organizationId": "0",
+    "tenantId": "100001",
+    "accessTokenPermissionScope": [
+      "iam:self"
+    ]
+  },
+  "runtime": {
+    "family": "web",
+    "framework": "react",
+    "defaultPlatform": "WEB",
+    "defaultArchitecture": "universal",
+    "supportedDeploymentProfiles": [
+      "standalone",
+      "cloud"
+    ],
+    "defaultDeploymentProfile": "standalone"
+  },
+  "publish": {
+    "status": "DRAFT",
+    "installSkill": false,
+    "platforms": [
+      "WEB"
+    ],
+    "installPlatforms": [
+      "WEB"
+    ]
+  }
+}
