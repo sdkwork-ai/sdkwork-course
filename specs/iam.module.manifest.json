@@ -8,172 +8,343 @@
       {
         "code": "course.applications.read",
         "description": "Permission course.applications.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_applications"
       },
       {
         "code": "course.applications.review",
         "description": "Permission course.applications.review",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_applications"
       },
       {
         "code": "course.applications.write",
         "description": "Permission course.applications.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_applications"
       },
       {
         "code": "course.audit_logs.read",
         "description": "Permission course.audit_logs.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_audit_logs"
       },
       {
         "code": "course.categories.read",
         "description": "Permission course.categories.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_categories"
       },
       {
         "code": "course.categories.write",
         "description": "Permission course.categories.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_categories"
       },
       {
         "code": "course.comments.moderate",
         "description": "Permission course.comments.moderate",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_comments"
       },
       {
         "code": "course.comments.read",
         "description": "Permission course.comments.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_comments"
       },
       {
         "code": "course.comments.write",
         "description": "Permission course.comments.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_comments"
       },
       {
         "code": "course.courses.publish",
         "description": "Permission course.courses.publish",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_courses"
       },
       {
         "code": "course.courses.read",
         "description": "Permission course.courses.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_courses"
       },
       {
         "code": "course.courses.write",
         "description": "Permission course.courses.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_courses"
       },
       {
         "code": "course.enrollments.read",
         "description": "Permission course.enrollments.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_enrollments"
       },
       {
         "code": "course.enrollments.write",
         "description": "Permission course.enrollments.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_enrollments"
       },
       {
         "code": "course.instructors.read",
         "description": "Permission course.instructors.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_instructors"
       },
       {
         "code": "course.instructors.write",
         "description": "Permission course.instructors.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_instructors"
       },
       {
         "code": "course.lessons.read",
         "description": "Permission course.lessons.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_lessons"
       },
       {
         "code": "course.lessons.write",
         "description": "Permission course.lessons.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_lessons"
       },
       {
         "code": "course.live_sessions.join",
         "description": "Permission course.live_sessions.join",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_live_sessions"
       },
       {
         "code": "course.live_sessions.operate",
         "description": "Permission course.live_sessions.operate",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_live_sessions"
       },
       {
         "code": "course.live_sessions.read",
         "description": "Permission course.live_sessions.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_live_sessions"
       },
       {
         "code": "course.live_sessions.write",
         "description": "Permission course.live_sessions.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_live_sessions"
       },
       {
         "code": "course.offerings.read",
         "description": "Permission course.offerings.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_offerings"
       },
       {
         "code": "course.offerings.write",
         "description": "Permission course.offerings.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_offerings"
       },
       {
         "code": "course.progress.read",
         "description": "Permission course.progress.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_progress"
       },
       {
         "code": "course.progress.repair",
         "description": "Permission course.progress.repair",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_progress"
       },
       {
         "code": "course.progress.write",
         "description": "Permission course.progress.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_progress"
       },
       {
         "code": "course.reactions.read",
         "description": "Permission course.reactions.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_reactions"
       },
       {
         "code": "course.reactions.write",
         "description": "Permission course.reactions.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_reactions"
       },
       {
         "code": "course.reports.read",
         "description": "Permission course.reports.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_reports"
       },
       {
         "code": "course.resources.read",
         "description": "Permission course.resources.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_resources"
       },
       {
         "code": "course.resources.write",
         "description": "Permission course.resources.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_resources"
       },
       {
         "code": "course.reviews.read",
         "description": "Permission course.reviews.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_reviews"
       },
       {
         "code": "course.reviews.review",
         "description": "Permission course.reviews.review",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "course.course_reviews"
+      }
+    ],
+    "groups": [
+      {
+        "code": "course.course_applications",
+        "name": "Applications",
+        "description": "Permission bundle owned by course for applications",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_audit_logs",
+        "name": "Audit Logs",
+        "description": "Permission bundle owned by course for audit_logs",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_categories",
+        "name": "Categories",
+        "description": "Permission bundle owned by course for categories",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_comments",
+        "name": "Comments",
+        "description": "Permission bundle owned by course for comments",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_courses",
+        "name": "Courses",
+        "description": "Permission bundle owned by course for courses",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_enrollments",
+        "name": "Enrollments",
+        "description": "Permission bundle owned by course for enrollments",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_instructors",
+        "name": "Instructors",
+        "description": "Permission bundle owned by course for instructors",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_lessons",
+        "name": "Lessons",
+        "description": "Permission bundle owned by course for lessons",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_live_sessions",
+        "name": "Live Sessions",
+        "description": "Permission bundle owned by course for live_sessions",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_offerings",
+        "name": "Offerings",
+        "description": "Permission bundle owned by course for offerings",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_progress",
+        "name": "Progress",
+        "description": "Permission bundle owned by course for progress",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_reactions",
+        "name": "Reactions",
+        "description": "Permission bundle owned by course for reactions",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_reports",
+        "name": "Reports",
+        "description": "Permission bundle owned by course for reports",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_resources",
+        "name": "Resources",
+        "description": "Permission bundle owned by course for resources",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "course.course_reviews",
+        "name": "Reviews",
+        "description": "Permission bundle owned by course for reviews",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
       }
     ]
   },
