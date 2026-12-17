@@ -11,8 +11,8 @@
 //! - `SqlUploaderStore::find_active_node(tenant_id, node_id)` via the
 //!   `DriveUploaderStore` port — tenant-scoped, active-lifecycle node read that
 //!   yields `space_id`.
-//! - `SqlUploaderStore::find_active_space(tenant_id, space_id)` via the same
-//!   port — the active-space precondition.
+//! - `SqlUploaderStore::find_space(tenant_id, space_id)` via the same port —
+//!   the adapter requires the returned `lifecycle_status` to be `active`.
 //! - `SqlDrivePermissionService::resolve_node_access_batch(..)` — the same
 //!   effective-ACL decision (space ownership, direct and inherited node
 //!   permissions) for every distinct node id of a studio/material save in one
@@ -33,7 +33,7 @@
 //! | --- | --- | --- |
 //! | tenant-scoped node read | `WHERE tenant_id=$1 AND id=$2` | `DriveUploaderStore::find_active_node` |
 //! | active lifecycle | `lifecycle_status='active'` | `DriveUploaderStore::find_active_node` |
-//! | active space | `validate_space_exists` | `DriveUploaderStore::find_active_space` |
+//! | active space | `validate_space_exists` | `DriveUploaderStore::find_space` + `lifecycle_status == "active"` |
 //! | verified subject + `reader` ACL | `acl::ensure_ctx_node_role(.., "reader")` | `resolve_node_access_batch` + `allows_role("reader")` for material saves; `resolve_effective_node_access` + `allows_role("reader")` for single resources |
 //! | grant TTL bounds 30..=300s (default 120) | `validate_requested_ttl_seconds` | `GRANT_TTL_SECONDS` / `clamp_grant_ttl` |
 //! | download-token signature | `build_download_token` | `build_download_token` (same HMAC key resolution) |
@@ -162,9 +162,10 @@ impl InProcessDriveCoursePort {
         node: &DriveUploaderNodeRecord,
     ) -> CourseResult<()> {
         self.uploader_store()
-            .find_active_space(tenant_id, &node.space_id)
+            .find_space(tenant_id, &node.space_id)
             .await
             .map_err(map_drive_error)?
+            .filter(|space| space.lifecycle_status == "active")
             .map(|_| ())
             .ok_or_else(|| {
                 CourseError::not_found(format!("drive space {} was not found", node.space_id))
