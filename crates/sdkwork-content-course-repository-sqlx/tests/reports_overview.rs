@@ -71,7 +71,7 @@ async fn reports_overview_aggregates_match_their_tenant_scope() {
         r#"
         SELECT COUNT(*) FROM course_catalog
         WHERE tenant_id = $1
-          AND (organization_id = $2 OR organization_id = '0')
+          AND organization_id = $2
           AND deleted_at IS NULL
         "#,
     )
@@ -84,7 +84,7 @@ async fn reports_overview_aggregates_match_their_tenant_scope() {
         r#"
         SELECT COUNT(*) FROM course_live_session
         WHERE tenant_id = $1
-          AND (organization_id = $2 OR organization_id = '0')
+          AND organization_id = $2
           AND deleted_at IS NULL
         "#,
     )

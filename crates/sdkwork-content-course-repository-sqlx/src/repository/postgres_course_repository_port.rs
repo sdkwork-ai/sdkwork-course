@@ -83,7 +83,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                        sort_order::bigint as sort_weight, course_count_snapshot::bigint as course_count
                 FROM course_category
                 WHERE tenant_id = $1 
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND status = $3
                   AND (name LIKE '%' || $4 || '%' OR description LIKE '%' || $4 || '%' OR $4 = '')
                   AND deleted_at IS NULL
@@ -119,7 +119,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 FROM course_category
                 WHERE id = $1
                   AND tenant_id = $2
-                  AND (organization_id = $3 OR organization_id = '0')
+                  AND organization_id = $3
                   AND deleted_at IS NULL
                 "#,
             )
@@ -168,7 +168,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             // Calculate path based on parent
             let path = if let Some(parent_id) = parent_id {
                 let parent_path: String = sqlx::query_scalar(
-                    "SELECT path FROM course_category WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+                    "SELECT path FROM course_category WHERE id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
                 )
                 .bind(parent_id)
                 .bind(&context.tenant_id)
@@ -185,7 +185,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             // Calculate level_no
             let level_no = if parent_id.is_some() {
                 let parent_level: i32 = sqlx::query_scalar(
-                    "SELECT level_no FROM course_category WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+                    "SELECT level_no FROM course_category WHERE id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
                 )
                 .bind(parent_id)
                 .bind(&context.tenant_id)
@@ -207,7 +207,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                     SET category_code = $1, name = $2, description = $3, parent_id = $4,
                         icon_resource_snapshot = $5, path = $6, level_no = $7, sort_order = $8,
                         status = $9, updated_at = $10, updated_by = $11, version = version + 1
-                    WHERE id = $12 AND tenant_id = $13 AND (organization_id = $15 OR organization_id = '0') AND version = $14 AND deleted_at IS NULL
+                    WHERE id = $12 AND tenant_id = $13 AND organization_id = $15 AND version = $14 AND deleted_at IS NULL
                     "#,
                 )
                 .bind(category_code)
@@ -314,7 +314,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                     r#"
                     UPDATE course_category 
                     SET sort_order = $1, updated_at = $2, updated_by = $3, version = version + 1
-                    WHERE id = $4 AND tenant_id = $5 AND (organization_id = $6 OR organization_id = '0') AND deleted_at IS NULL
+                    WHERE id = $4 AND tenant_id = $5 AND organization_id = $6 AND deleted_at IS NULL
                     "#,
                 )
                 .bind(index as i64)
@@ -407,7 +407,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         avatar_resource_snapshot = $5, profile_links_json = $6, expertise_tags_json = $7,
                         qualification_status = $8, sort_order = $9, status = $10,
                         updated_at = $11, updated_by = $12, version = version + 1
-                    WHERE id = $13 AND tenant_id = $14 AND version = $15 AND deleted_at IS NULL AND (organization_id = $16 OR $16 = '0')
+                    WHERE id = $13 AND tenant_id = $14 AND version = $15 AND deleted_at IS NULL AND organization_id = $16
                     "#
                 )
                 .bind(display_name)
@@ -554,7 +554,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                        qualification_status, sort_order, status
                 FROM course_instructor
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND status = $3
                   AND (display_name LIKE '%' || $4 || '%' OR title LIKE '%' || $4 || '%' OR $4 = '')
                   AND deleted_at IS NULL
@@ -675,7 +675,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 SELECT COUNT(*)
                 FROM course_catalog
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND ($3 = '' OR publish_status = $3)
                   AND deleted_at IS NULL
                 "#,
@@ -712,7 +712,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 r#"
                 SELECT COUNT(*) FROM course_catalog
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND ($3 = '' OR publish_status = $3)
                   AND ($4 = '' OR course_kind = $4)
                   AND ($5 = '' OR author_user_id = $5)
@@ -762,7 +762,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                    review_note, submitted_at, reviewed_at, reviewed_by, review_round::bigint as review_round
                 FROM course_catalog
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND ($3 = '' OR publish_status = $3)
                   AND ($4 = '' OR course_kind = $4)
                   AND ($5 = '' OR author_user_id = $5)
@@ -832,7 +832,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             FROM course_catalog
                 WHERE id = $1 
                   AND tenant_id = $2 
-                  AND (organization_id = $3 OR organization_id = '0')
+                  AND organization_id = $3
                   AND deleted_at IS NULL
                 "#
             )
@@ -859,7 +859,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             // Validate category exists if provided
             if let Some(category_id) = &command.category_id {
                 let category_exists = sqlx::query_scalar::<_, bool>(
-                    "SELECT EXISTS(SELECT 1 FROM course_category WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL)"
+                    "SELECT EXISTS(SELECT 1 FROM course_category WHERE id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL)"
                 )
                 .bind(category_id)
                 .bind(&context.tenant_id)
@@ -876,7 +876,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             // Validate instructor exists if provided
             if let Some(instructor_id) = &command.instructor_id {
                 let instructor_exists = sqlx::query_scalar::<_, bool>(
-                    "SELECT EXISTS(SELECT 1 FROM course_instructor WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = '0' OR $3 = '0'))"
+                    "SELECT EXISTS(SELECT 1 FROM course_instructor WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND organization_id = $3)"
                 )
                 .bind(instructor_id)
                 .bind(&context.tenant_id)
@@ -899,7 +899,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         description = $5, difficulty_level = $6, tags_json = $7,
                         cover_resource_snapshot = $8, updated_at = $9, updated_by = $10,
                         version = version + 1
-                    WHERE id = $11 AND tenant_id = $12 AND deleted_at IS NULL AND (organization_id = $13 OR $13 = '0')
+                    WHERE id = $11 AND tenant_id = $12 AND deleted_at IS NULL AND organization_id = $13
                     "#,
                 )
                 .bind(&command.category_id)
@@ -1052,7 +1052,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
         Box::pin(async move {
             // Check if course has sections
             let section_count = sqlx::query_scalar::<_, i64>(
-                "SELECT COUNT(*) FROM course_section WHERE course_id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+                "SELECT COUNT(*) FROM course_section WHERE course_id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
             )
             .bind(&course_id)
             .bind(&context.tenant_id)
@@ -1069,7 +1069,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
 
             // Check if course has lessons
             let lesson_count = sqlx::query_scalar::<_, i64>(
-                "SELECT COUNT(*) FROM course_lesson WHERE course_id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+                "SELECT COUNT(*) FROM course_lesson WHERE course_id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
             )
             .bind(&course_id)
             .bind(&context.tenant_id)
@@ -1084,7 +1084,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
 
             // Check if course has offerings
             let offering_count = sqlx::query_scalar::<_, i64>(
-                "SELECT COUNT(*) FROM course_offering WHERE course_id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+                "SELECT COUNT(*) FROM course_offering WHERE course_id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
             )
             .bind(&course_id)
             .bind(&context.tenant_id)
@@ -1107,7 +1107,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_catalog 
                 SET publish_status = 'published', published_at = $1, updated_at = $2, updated_by = $3,
                     version = version + 1
-                WHERE id = $4 AND tenant_id = $5 AND publish_status = 'draft' AND deleted_at IS NULL AND (organization_id = $6 OR $6 = '0')
+                WHERE id = $4 AND tenant_id = $5 AND publish_status = 'draft' AND deleted_at IS NULL AND organization_id = $6
                 "#
             )
             .bind(&now)
@@ -1181,7 +1181,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_catalog 
                 SET publish_status = 'unpublished', updated_at = $1, updated_by = $2,
                     version = version + 1
-                WHERE id = $3 AND tenant_id = $4 AND publish_status = 'published' AND deleted_at IS NULL AND (organization_id = $5 OR $5 = '0')
+                WHERE id = $3 AND tenant_id = $4 AND publish_status = 'published' AND deleted_at IS NULL AND organization_id = $5
                 "#
             )
             .bind(&now)
@@ -1248,7 +1248,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
         Box::pin(async move {
             // Check for active offerings
             let active_offering_count = sqlx::query_scalar::<_, i64>(
-                "SELECT COUNT(*) FROM course_offering WHERE course_id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND status IN ('published', 'open') AND deleted_at IS NULL"
+                "SELECT COUNT(*) FROM course_offering WHERE course_id = $1 AND tenant_id = $2 AND organization_id = $3 AND status IN ('published', 'open') AND deleted_at IS NULL"
             )
             .bind(&course_id)
             .bind(&context.tenant_id)
@@ -1265,7 +1265,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
 
             // Check for active enrollments
             let active_enrollment_count = sqlx::query_scalar::<_, i64>(
-                "SELECT COUNT(*) FROM course_enrollment WHERE course_id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND enrollment_status = 'active' AND deleted_at IS NULL"
+                "SELECT COUNT(*) FROM course_enrollment WHERE course_id = $1 AND tenant_id = $2 AND organization_id = $3 AND enrollment_status = 'active' AND deleted_at IS NULL"
             )
             .bind(&course_id)
             .bind(&context.tenant_id)
@@ -1288,7 +1288,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_catalog 
                 SET status = 'deleted', deleted_at = $1, deleted_by = $2, updated_at = $3, updated_by = $4,
                     version = version + 1
-                WHERE id = $5 AND tenant_id = $6 AND deleted_at IS NULL AND (organization_id = $7 OR $7 = '0')
+                WHERE id = $5 AND tenant_id = $6 AND deleted_at IS NULL AND organization_id = $7
                 "#
             )
             .bind(&now)
@@ -1342,7 +1342,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         start_at = $5, end_at = $6, open_at = $7, close_at = $8,
                         capacity = $9, completion_rule_json = $10, updated_at = $11,
                         updated_by = $12, version = version + 1
-                    WHERE id = $13 AND tenant_id = $14 AND (organization_id = $15 OR organization_id = '0') AND deleted_at IS NULL
+                    WHERE id = $13 AND tenant_id = $14 AND organization_id = $15 AND deleted_at IS NULL
                     "#,
                 )
                 .bind(&command.title)
@@ -1441,7 +1441,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
             };
 
             let current_status = sqlx::query_scalar::<_, String>(
-                "SELECT status FROM course_offering WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+                "SELECT status FROM course_offering WHERE id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
             )
             .bind(&offering_id)
             .bind(&context.tenant_id)
@@ -1496,7 +1496,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 FROM course_section
                 WHERE course_id = $1 
                   AND tenant_id = $2 
-                  AND (organization_id = $3 OR organization_id = '0')
+                  AND organization_id = $3
                   AND status != 'deleted'
                   AND deleted_at IS NULL
                 ORDER BY sort_order ASC, id ASC
@@ -1545,7 +1545,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                     return Err(CourseError::invalid("courseId is required"));
                 };
                 course_id = sqlx::query_scalar::<_, String>(
-                    "SELECT course_id FROM course_section WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL",
+                    "SELECT course_id FROM course_section WHERE id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL",
                 )
                 .bind(id)
                 .bind(&context.tenant_id)
@@ -1587,7 +1587,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         sort_order = $4, status = $5, updated_at = $6, updated_by = $7,
                         version = version + 1
                     WHERE id = $8 AND course_id = $9 AND tenant_id = $10
-                      AND (organization_id = $12 OR organization_id = '0')
+                      AND organization_id = $12
                       AND ($11 = 0 OR version = $11) AND deleted_at IS NULL
                     "#,
                 )
@@ -1778,7 +1778,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 FROM course_lesson
                 WHERE course_id = $1 
                   AND tenant_id = $2 
-                  AND (organization_id = $3 OR organization_id = '0')
+                  AND organization_id = $3
                   AND status != 'deleted'
                   AND deleted_at IS NULL
                 ORDER BY sort_order ASC, id ASC
@@ -2124,7 +2124,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                         media_resource_snapshot = $5, mime_type = $6, duration_seconds = $7,
                         sort_order = $8, status = $9, updated_at = $10, updated_by = $11,
                         version = version + 1
-                    WHERE id = $12 AND tenant_id = $13 AND version = $14 AND deleted_at IS NULL AND (organization_id = $15 OR $15 = '0')
+                    WHERE id = $12 AND tenant_id = $13 AND version = $14 AND deleted_at IS NULL AND organization_id = $15
                     "#,
                 )
                 .bind(owner_type)
@@ -2456,7 +2456,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 SELECT COUNT(*)
                 FROM course_enrollment
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND deleted_at IS NULL
                 "#,
             )
@@ -2479,7 +2479,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 SELECT COUNT(DISTINCT user_id)
                 FROM course_enrollment
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND deleted_at IS NULL
                   AND user_id <> ''
                 "#,
@@ -2656,7 +2656,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_enrollment 
                 SET enrollment_status = 'revoked', updated_at = $1, updated_by = $2,
                     version = version + 1
-                WHERE id = $3 AND tenant_id = $4 AND (organization_id = $5 OR organization_id = '0') AND enrollment_status = 'active' AND deleted_at IS NULL
+                WHERE id = $3 AND tenant_id = $4 AND organization_id = $5 AND enrollment_status = 'active' AND deleted_at IS NULL
                 "#
             )
             .bind(&now)
@@ -2678,7 +2678,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 UPDATE course_learning_progress 
                 SET progress_status = 'expired', updated_at = $1, updated_by = $2,
                     version = version + 1
-                WHERE enrollment_id = $3 AND tenant_id = $4 AND (organization_id = $5 OR organization_id = '0') AND progress_status IN ('not_started', 'in_progress')
+                WHERE enrollment_id = $3 AND tenant_id = $4 AND organization_id = $5 AND progress_status IN ('not_started', 'in_progress')
                 "#
             )
             .bind(&now)
@@ -2997,7 +2997,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 SELECT COUNT(*)
                 FROM course_application
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND deleted_at IS NULL
                 "#,
             )
@@ -3192,7 +3192,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 r#"
                 UPDATE course_category
                 SET status = 'deleted', deleted_at = $1, deleted_by = $2, updated_at = $3, updated_by = $4
-                WHERE id = $5 AND tenant_id = $6 AND (organization_id = $7 OR organization_id = '0') AND status != 'deleted' AND deleted_at IS NULL
+                WHERE id = $5 AND tenant_id = $6 AND organization_id = $7 AND status != 'deleted' AND deleted_at IS NULL
                 "#,
             )
             .bind(&now)
@@ -3421,7 +3421,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 SELECT COUNT(*)
                 FROM course_live_session
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND deleted_at IS NULL
                 "#,
             )
@@ -3799,7 +3799,7 @@ impl CourseSqlxRepositoryPort for PostgresCourseRepository {
                 )
                 FROM course_learning_progress
                 WHERE tenant_id = $1
-                  AND (organization_id = $2 OR organization_id = '0')
+                  AND organization_id = $2
                   AND deleted_at IS NULL
                   AND required_lesson_count > 0
                 "#,

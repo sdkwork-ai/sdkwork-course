@@ -137,7 +137,7 @@ impl PostgresCourseRepository {
         course_id: &str,
     ) -> CourseResult<Option<CourseStudioDetail>> {
         let sql = format!(
-            "SELECT {COURSE_ITEM_COLUMNS} FROM course_catalog WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = '0') AND deleted_at IS NULL"
+            "SELECT {COURSE_ITEM_COLUMNS} FROM course_catalog WHERE id = $1 AND tenant_id = $2 AND organization_id = $3 AND deleted_at IS NULL"
         );
         let course = sqlx::query_as::<_, CourseItem>(sqlx::AssertSqlSafe(sql))
             .bind(course_id)
@@ -392,7 +392,7 @@ impl PostgresCourseRepository {
                     updated_at = $16, updated_by = $17, version = version + 1
                 WHERE id = $18 AND tenant_id = $19 AND author_user_id = $20
                   AND publish_status IN ('draft', 'unpublished') AND deleted_at IS NULL
-                  AND (organization_id = $21 OR $21 = '0')
+                  AND organization_id = $21
                 "#,
             )
             .bind(&command.category_id)
@@ -920,7 +920,7 @@ impl PostgresCourseRepository {
               )::float8 as avg_review_hours
             FROM course_catalog
             WHERE tenant_id = $1
-              AND (organization_id = $2 OR organization_id = '0')
+              AND organization_id = $2
               AND deleted_at IS NULL
             "#,
         )

@@ -61,37 +61,37 @@ fn question_from_row(row: &sqlx::postgres::PgRow) -> QuestionItem {
 }
 
 /// Question list (binds $1..$14 filter, $15 limit, $16 offset).
-pub(crate) const QUESTION_LIST_SQL: &str = "    SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND ($5::text IS NULL OR chapter = $5) AND ($6::text IS NULL OR knowledge_points_json::jsonb ? $6) AND ($7::text IS NULL OR question_type = $7) AND ($8::text IS NULL OR difficulty = $8) AND ($9::text IS NULL OR tags_json::jsonb ? $9) AND ($10::text IS NULL OR source_type = $10) AND ($11::boolean IS NULL OR wrong_book = CASE WHEN $11 THEN 1 ELSE 0 END) AND ($12::text IS NULL OR status = $12) AND ($13::text IS NULL OR owner_user_id = $13) AND ($14::text IS NULL OR stem LIKE '%' || $14 || '%' ESCAPE '\' OR answer LIKE '%' || $14 || '%' ESCAPE '\' OR analysis LIKE '%' || $14 || '%' ESCAPE '\' OR question_code LIKE '%' || $14 || '%' ESCAPE '\') AND deleted_at IS NULL ORDER BY updated_at DESC, id ASC LIMIT $15 OFFSET $16";
+pub(crate) const QUESTION_LIST_SQL: &str = "    SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND ($5::text IS NULL OR chapter = $5) AND ($6::text IS NULL OR knowledge_points_json::jsonb ? $6) AND ($7::text IS NULL OR question_type = $7) AND ($8::text IS NULL OR difficulty = $8) AND ($9::text IS NULL OR tags_json::jsonb ? $9) AND ($10::text IS NULL OR source_type = $10) AND ($11::boolean IS NULL OR wrong_book = CASE WHEN $11 THEN 1 ELSE 0 END) AND ($12::text IS NULL OR status = $12) AND ($13::text IS NULL OR owner_user_id = $13) AND ($14::text IS NULL OR stem LIKE '%' || $14 || '%' ESCAPE '\' OR answer LIKE '%' || $14 || '%' ESCAPE '\' OR analysis LIKE '%' || $14 || '%' ESCAPE '\' OR question_code LIKE '%' || $14 || '%' ESCAPE '\') AND deleted_at IS NULL ORDER BY updated_at DESC, id ASC LIMIT $15 OFFSET $16";
 
 /// Random candidate selection for smart composition.
-pub(crate) const QUESTION_LIST_RANDOM_SQL: &str = "    SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND ($5::text IS NULL OR chapter = $5) AND ($6::text IS NULL OR knowledge_points_json::jsonb ? $6) AND ($7::text IS NULL OR question_type = $7) AND ($8::text IS NULL OR difficulty = $8) AND ($9::text IS NULL OR tags_json::jsonb ? $9) AND ($10::text IS NULL OR source_type = $10) AND ($11::boolean IS NULL OR wrong_book = CASE WHEN $11 THEN 1 ELSE 0 END) AND ($12::text IS NULL OR status = $12) AND ($13::text IS NULL OR owner_user_id = $13) AND ($14::text IS NULL OR stem LIKE '%' || $14 || '%' ESCAPE '\' OR answer LIKE '%' || $14 || '%' ESCAPE '\' OR analysis LIKE '%' || $14 || '%' ESCAPE '\' OR question_code LIKE '%' || $14 || '%' ESCAPE '\') AND deleted_at IS NULL ORDER BY random() LIMIT $15 OFFSET $16";
+pub(crate) const QUESTION_LIST_RANDOM_SQL: &str = "    SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND ($5::text IS NULL OR chapter = $5) AND ($6::text IS NULL OR knowledge_points_json::jsonb ? $6) AND ($7::text IS NULL OR question_type = $7) AND ($8::text IS NULL OR difficulty = $8) AND ($9::text IS NULL OR tags_json::jsonb ? $9) AND ($10::text IS NULL OR source_type = $10) AND ($11::boolean IS NULL OR wrong_book = CASE WHEN $11 THEN 1 ELSE 0 END) AND ($12::text IS NULL OR status = $12) AND ($13::text IS NULL OR owner_user_id = $13) AND ($14::text IS NULL OR stem LIKE '%' || $14 || '%' ESCAPE '\' OR answer LIKE '%' || $14 || '%' ESCAPE '\' OR analysis LIKE '%' || $14 || '%' ESCAPE '\' OR question_code LIKE '%' || $14 || '%' ESCAPE '\') AND deleted_at IS NULL ORDER BY random() LIMIT $15 OFFSET $16";
 
 /// Question by id (binds id, tenant).
 pub(crate) const QUESTION_BY_ID_SQL: &str = "SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL";
 
 /// Compose candidate selection (binds tenant, org, grade, subject, type, difficulty, chapters[], knowledge points[], exclude ids[], limit).
-pub(crate) const QUESTION_COMPOSE_SQL: &str = "SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND grade_level = $3 AND subject = $4 AND question_type = $5 AND ($6::text IS NULL OR difficulty = $6) AND ($7::text[] IS NULL OR cardinality($7) = 0 OR chapter = ANY($7)) AND ($8::text[] IS NULL OR cardinality($8) = 0 OR knowledge_points_json::jsonb ?| $8) AND ($9::text[] IS NULL OR cardinality($9) = 0 OR NOT (id = ANY($9))) AND status = 'active' AND deleted_at IS NULL ORDER BY random() LIMIT $10";
+pub(crate) const QUESTION_COMPOSE_SQL: &str = "SELECT id, question_code, grade_level, subject, chapter, knowledge_points_json, question_type, stem, options_json, answer, analysis, difficulty, default_score, source_type, source_ref, tags_json, wrong_book::bigint AS wrong_book, wrong_note, owner_user_id, status, created_at, updated_at, version::bigint AS version FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND grade_level = $3 AND subject = $4 AND question_type = $5 AND ($6::text IS NULL OR difficulty = $6) AND ($7::text[] IS NULL OR cardinality($7) = 0 OR chapter = ANY($7)) AND ($8::text[] IS NULL OR cardinality($8) = 0 OR knowledge_points_json::jsonb ?| $8) AND ($9::text[] IS NULL OR cardinality($9) = 0 OR NOT (id = ANY($9))) AND status = 'active' AND deleted_at IS NULL ORDER BY random() LIMIT $10";
 
 /// Distinct grade levels with counts.
-pub(crate) const TAXONOMY_GRADES_SQL: &str = "SELECT grade_level AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY grade_level ORDER BY count DESC, value ASC";
+pub(crate) const TAXONOMY_GRADES_SQL: &str = "SELECT grade_level AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY grade_level ORDER BY count DESC, value ASC";
 
 /// Distinct subjects with counts.
-pub(crate) const TAXONOMY_SUBJECTS_SQL: &str = "SELECT subject AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY subject ORDER BY count DESC, value ASC";
+pub(crate) const TAXONOMY_SUBJECTS_SQL: &str = "SELECT subject AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY subject ORDER BY count DESC, value ASC";
 
 /// Distinct question types with counts.
-pub(crate) const TAXONOMY_QUESTION_TYPES_SQL: &str = "SELECT question_type AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY question_type ORDER BY count DESC, value ASC";
+pub(crate) const TAXONOMY_QUESTION_TYPES_SQL: &str = "SELECT question_type AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY question_type ORDER BY count DESC, value ASC";
 
 /// Distinct difficulties with counts.
-pub(crate) const TAXONOMY_DIFFICULTIES_SQL: &str = "SELECT difficulty AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY difficulty ORDER BY count DESC, value ASC";
+pub(crate) const TAXONOMY_DIFFICULTIES_SQL: &str = "SELECT difficulty AS value, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL GROUP BY difficulty ORDER BY count DESC, value ASC";
 
 /// Distinct chapters per subject with counts.
-pub(crate) const TAXONOMY_CHAPTERS_SQL: &str = "SELECT chapter AS value, subject, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND (organization_id = $2 OR organization_id = '0') AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL AND chapter IS NOT NULL AND chapter <> '' GROUP BY chapter, subject ORDER BY count DESC, value ASC LIMIT 200";
+pub(crate) const TAXONOMY_CHAPTERS_SQL: &str = "SELECT chapter AS value, subject, COUNT(*)::bigint AS count FROM course_question WHERE tenant_id = $1 AND organization_id = $2 AND ($3::text IS NULL OR grade_level = $3) AND ($4::text IS NULL OR subject = $4) AND deleted_at IS NULL AND chapter IS NOT NULL AND chapter <> '' GROUP BY chapter, subject ORDER BY count DESC, value ASC LIMIT 200";
 
 /// Distinct knowledge points with counts.
-pub(crate) const TAXONOMY_KNOWLEDGE_POINTS_SQL: &str = "SELECT entry.value AS value, COUNT(*)::bigint AS count FROM course_question q, jsonb_array_elements_text(q.knowledge_points_json::jsonb) AS entry(value) WHERE q.tenant_id = $1 AND (q.organization_id = $2 OR q.organization_id = '0') AND ($3::text IS NULL OR q.grade_level = $3) AND ($4::text IS NULL OR q.subject = $4) AND q.deleted_at IS NULL GROUP BY entry.value ORDER BY count DESC, value ASC LIMIT 200";
+pub(crate) const TAXONOMY_KNOWLEDGE_POINTS_SQL: &str = "SELECT entry.value AS value, COUNT(*)::bigint AS count FROM course_question q, jsonb_array_elements_text(q.knowledge_points_json::jsonb) AS entry(value) WHERE q.tenant_id = $1 AND q.organization_id = $2 AND ($3::text IS NULL OR q.grade_level = $3) AND ($4::text IS NULL OR q.subject = $4) AND q.deleted_at IS NULL GROUP BY entry.value ORDER BY count DESC, value ASC LIMIT 200";
 
 /// Distinct tags with counts.
-pub(crate) const TAXONOMY_TAGS_SQL: &str = "SELECT entry.value AS value, COUNT(*)::bigint AS count FROM course_question q, jsonb_array_elements_text(q.tags_json::jsonb) AS entry(value) WHERE q.tenant_id = $1 AND (q.organization_id = $2 OR q.organization_id = '0') AND ($3::text IS NULL OR q.grade_level = $3) AND ($4::text IS NULL OR q.subject = $4) AND q.deleted_at IS NULL GROUP BY entry.value ORDER BY count DESC, value ASC LIMIT 200";
+pub(crate) const TAXONOMY_TAGS_SQL: &str = "SELECT entry.value AS value, COUNT(*)::bigint AS count FROM course_question q, jsonb_array_elements_text(q.tags_json::jsonb) AS entry(value) WHERE q.tenant_id = $1 AND q.organization_id = $2 AND ($3::text IS NULL OR q.grade_level = $3) AND ($4::text IS NULL OR q.subject = $4) AND q.deleted_at IS NULL GROUP BY entry.value ORDER BY count DESC, value ASC LIMIT 200";
 
 struct QuestionFilter {
     grade_level: Option<String>,
@@ -174,7 +174,7 @@ async fn count_question_rows(
         SELECT COUNT(*)::bigint
         FROM course_question
         WHERE tenant_id = $1
-          AND (organization_id = $2 OR organization_id = '0')
+          AND organization_id = $2
           AND ($3::text IS NULL OR grade_level = $3)
           AND ($4::text IS NULL OR subject = $4)
           AND ($5::text IS NULL OR chapter = $5)
@@ -249,7 +249,7 @@ async fn write_question(
                 source_type = $13, source_ref = $14, tags_json = $15, wrong_book = $16,
                 wrong_note = $17, status = $18, updated_at = $19, updated_by = $20,
                 version = version + 1
-            WHERE id = $21 AND tenant_id = $22 AND version = $23 AND deleted_at IS NULL AND (organization_id = $24 OR $24 = '0')
+            WHERE id = $21 AND tenant_id = $22 AND version = $23 AND deleted_at IS NULL AND organization_id = $24
             "#,
         )
         .bind(
@@ -671,7 +671,7 @@ impl QuestionBankRepository for PostgresCourseRepository {
             r#"
             UPDATE course_question
             SET deleted_at = $1, deleted_by = $2, status = 'deleted', updated_at = $1
-            WHERE id = $3 AND tenant_id = $4 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = '0')
+            WHERE id = $3 AND tenant_id = $4 AND deleted_at IS NULL AND organization_id = $5
             "#,
         )
         .bind(&now)
@@ -976,7 +976,7 @@ impl QuestionBankRepository for PostgresCourseRepository {
             r#"
             SELECT COUNT(*)::bigint FROM course_question_paper
             WHERE tenant_id = $1
-              AND (organization_id = $2 OR organization_id = '0')
+              AND organization_id = $2
               AND ($3::text IS NULL OR paper_status = $3)
               AND ($4::text IS NULL OR title LIKE '%' || $4 || '%' OR paper_code LIKE '%' || $4 || '%')
               AND ($5::text IS NULL OR owner_user_id = $5)
@@ -1000,7 +1000,7 @@ impl QuestionBankRepository for PostgresCourseRepository {
                    created_at, updated_at, version::bigint AS version
             FROM course_question_paper
             WHERE tenant_id = $1
-              AND (organization_id = $2 OR organization_id = '0')
+              AND organization_id = $2
               AND ($3::text IS NULL OR paper_status = $3)
               AND ($4::text IS NULL OR title LIKE '%' || $4 || '%' OR paper_code LIKE '%' || $4 || '%')
               AND ($5::text IS NULL OR owner_user_id = $5)
@@ -1294,7 +1294,7 @@ impl QuestionBankRepository for PostgresCourseRepository {
             r#"
             SELECT COUNT(*)::bigint FROM course_question_handout
             WHERE tenant_id = $1
-              AND (organization_id = $2 OR organization_id = '0')
+              AND organization_id = $2
               AND ($3::text IS NULL OR title LIKE '%' || $3 || '%' OR handout_code LIKE '%' || $3 || '%'
                    OR lesson_tag LIKE '%' || $3 || '%')
               AND ($4::text IS NULL OR owner_user_id = $4)
@@ -1319,7 +1319,7 @@ impl QuestionBankRepository for PostgresCourseRepository {
                    owner_user_id, status, created_at, updated_at, version::bigint AS version
             FROM course_question_handout
             WHERE tenant_id = $1
-              AND (organization_id = $2 OR organization_id = '0')
+              AND organization_id = $2
               AND ($3::text IS NULL OR title LIKE '%' || $3 || '%' OR handout_code LIKE '%' || $3 || '%'
                    OR lesson_tag LIKE '%' || $3 || '%')
               AND ($4::text IS NULL OR owner_user_id = $4)
