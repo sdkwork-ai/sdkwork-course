@@ -1145,3 +1145,8 @@ CREATE INDEX IF NOT EXISTS idx_course_question_handout_item_question
   ON course_question_handout_item (question_id);
 
 COMMIT;
+
+-- Reference/FK and tenant-scope supporting indexes (DATABASE_SPEC.md section 10.1,
+-- DB180; baseline parity with 0007_course_reference_indexes).
+CREATE INDEX IF NOT EXISTS idx_course_resource_ref_tenant_scope
+    ON course_resource_ref (tenant_id, id);
