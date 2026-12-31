@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:b7b422ea869056b9b712899af93dcb5d1d293b2a02e8efc66a9061c23e4408d6",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-course-app-sdk",
+  "sdkName": "sdkwork-course-app-sdk",
+  "title": "SDKWork Course App API SDK",
+  "sdkOwner": "sdkwork-course",
+  "apiAuthority": "sdkwork-course-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "anonymous",
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkAppClient",
+  "packageName": "@sdkwork/course-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/course-app-sdk",
+      "transportPackageName": "sdkwork-course-app-sdk-generated-typescript",
+      "workspace": "sdkwork-course-app-sdk-typescript",
+      "generatedOutput": "sdkwork-course-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-course-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/course-app-sdk",
+      "status": "materialized",
+      "version": "1.0.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "courseApplications",
+      "tag": "courseApplications",
+      "operations": [
+        {
+          "operationId": "create",
+          "callPath": "courseApplications.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/course_applications",
+          "auth": "dual-token",
+          "summary": "course Applications create."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courseApplications.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_applications/{applicationId}",
+          "auth": "dual-token",
+          "summary": "course Applications retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseApplications.current",
+      "tag": "courseApplications",
+      "operations": [
+        {
+          "operationId": "current.list",
+          "callPath": "courseApplications.current.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_applications",
+          "auth": "dual-token",
+          "summary": "course Applications current list."
+        }
+      ]
+    },
+    {
+      "name": "courseCategories",
+      "tag": "courseCategories",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseCategories.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_categories",
+          "auth": "dual-token",
+          "summary": "course Categories list."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courseCategories.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_categories/{categoryId}",
+          "auth": "dual-token",
+          "summary": "course Categories retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseCollectionItems",
+      "tag": "courseCollectionItems",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseCollectionItems.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}/items",
+          "auth": "dual-token",
+          "summary": "course Collection Items list."
+        }
+      ]
+    },
+    {
+      "name": "courseCurriculum",
+      "tag": "courseCurriculum",
+      "operations": [
+        {
+          "operationId": "retrieve",
+          "callPath": "courseCurriculum.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}/curriculum",
+          "auth": "dual-token",
+          "summary": "course Curriculum retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseEngagement",
+      "tag": "courseEngagement",
+      "operations": [
+        {
+          "operationId": "retrieve",
+          "callPath": "courseEngagement.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}/engagement",
+          "auth": "dual-token",
+          "summary": "course Engagement retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseEnrollments",
+      "tag": "courseEnrollments",
+      "operations": [
+        {
+          "operationId": "create",
+          "callPath": "courseEnrollments.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/course_offerings/{offeringId}/enrollments",
+          "auth": "dual-token",
+          "summary": "course Enrollments create."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courseEnrollments.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_enrollments/{enrollmentId}",
+          "auth": "dual-token",
+          "summary": "course Enrollments retrieve."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "courseEnrollments.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/course_enrollments/{enrollmentId}",
+          "auth": "dual-token",
+          "summary": "course Enrollments delete."
+        }
+      ]
+    },
+    {
+      "name": "courseEnrollments.current",
+      "tag": "courseEnrollments",
+      "operations": [
+        {
+          "operationId": "current.list",
+          "callPath": "courseEnrollments.current.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_enrollments",
+          "auth": "dual-token",
+          "summary": "course Enrollments current list."
+        }
+      ]
+    },
+    {
+      "name": "courseEntitlements",
+      "tag": "courseEntitlements",
+      "operations": [
+        {
+          "operationId": "grant",
+          "callPath": "courseEntitlements.grant",
+          "action": "grant",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/course_entitlements/grant",
+          "auth": "anonymous",
+          "summary": "course Entitlements grant."
+        }
+      ]
+    },
+    {
+      "name": "courseLessonProgress",
+      "tag": "courseLessonProgress",
+      "operations": [
+        {
+          "operationId": "update",
+          "callPath": "courseLessonProgress.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/course_lessons/{lessonId}/progress",
+          "auth": "dual-token",
+          "summary": "course Lesson Progress update."
+        }
+      ]
+    },
+    {
+      "name": "courseLessonProgress.watchPositions",
+      "tag": "courseLessonProgress",
+      "operations": [
+        {
+          "operationId": "watchPositions.update",
+          "callPath": "courseLessonProgress.watchPositions.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/course_lessons/{lessonId}/watch_position",
+          "auth": "dual-token",
+          "summary": "course Lesson Progress watch Positions update."
+        }
+      ]
+    },
+    {
+      "name": "courseLessonResources",
+      "tag": "courseLessonResources",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseLessonResources.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_lessons/{lessonId}/resources",
+          "auth": "dual-token",
+          "summary": "course Lesson Resources list."
+        }
+      ]
+    },
+    {
+      "name": "courseLessons",
+      "tag": "courseLessons",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseLessons.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}/lessons",
+          "auth": "dual-token",
+          "summary": "course Lessons list."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courseLessons.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_lessons/{lessonId}",
+          "auth": "dual-token",
+          "summary": "course Lessons retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseLiveSessions",
+      "tag": "courseLiveSessions",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseLiveSessions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_live_sessions",
+          "auth": "dual-token",
+          "summary": "course Live Sessions list."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courseLiveSessions.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_live_sessions/{liveSessionId}",
+          "auth": "dual-token",
+          "summary": "course Live Sessions retrieve."
+        },
+        {
+          "operationId": "join",
+          "callPath": "courseLiveSessions.join",
+          "action": "join",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/course_live_sessions/{liveSessionId}/join",
+          "auth": "dual-token",
+          "summary": "course Live Sessions join."
+        },
+        {
+          "operationId": "heartbeat",
+          "callPath": "courseLiveSessions.heartbeat",
+          "action": "heartbeat",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/course_live_sessions/{liveSessionId}/heartbeat",
+          "auth": "dual-token",
+          "summary": "course Live Sessions heartbeat."
+        },
+        {
+          "operationId": "leave",
+          "callPath": "courseLiveSessions.leave",
+          "action": "leave",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/course_live_sessions/{liveSessionId}/leave",
+          "auth": "dual-token",
+          "summary": "course Live Sessions leave."
+        }
+      ]
+    },
+    {
+      "name": "courseLiveSessions.replay",
+      "tag": "courseLiveSessions",
+      "operations": [
+        {
+          "operationId": "replay.retrieve",
+          "callPath": "courseLiveSessions.replay.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_live_sessions/{liveSessionId}/replay",
+          "auth": "dual-token",
+          "summary": "course Live Sessions replay retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseOfferings",
+      "tag": "courseOfferings",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseOfferings.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}/offerings",
+          "auth": "dual-token",
+          "summary": "course Offerings list."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courseOfferings.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_offerings/{offeringId}",
+          "auth": "dual-token",
+          "summary": "course Offerings retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseProgress",
+      "tag": "courseProgress",
+      "operations": [
+        {
+          "operationId": "retrieve",
+          "callPath": "courseProgress.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/course_enrollments/{enrollmentId}/progress",
+          "auth": "dual-token",
+          "summary": "course Progress retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseReactions",
+      "tag": "courseReactions",
+      "operations": [
+        {
+          "operationId": "update",
+          "callPath": "courseReactions.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/course_reactions",
+          "auth": "dual-token",
+          "summary": "course Reactions update."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "courseReactions.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/course_reactions/{reactionId}",
+          "auth": "dual-token",
+          "summary": "course Reactions delete."
+        }
+      ]
+    },
+    {
+      "name": "courses",
+      "tag": "courses",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courses.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses",
+          "auth": "dual-token",
+          "summary": "courses list."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "courses.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}",
+          "auth": "dual-token",
+          "summary": "courses retrieve."
+        }
+      ]
+    },
+    {
+      "name": "courseSections",
+      "tag": "courseSections",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "courseSections.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/courses/{courseId}/sections",
+          "auth": "dual-token",
+          "summary": "course Sections list."
+        }
+      ]
+    },
+    {
+      "name": "questionBankHandouts",
+      "tag": "questionBankHandouts",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "questionBankHandouts.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/handouts",
+          "auth": "dual-token",
+          "summary": "question Bank Handouts list."
+        },
+        {
+          "operationId": "create",
+          "callPath": "questionBankHandouts.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/handouts",
+          "auth": "dual-token",
+          "summary": "question Bank Handouts create."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "questionBankHandouts.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/handouts/{handoutId}",
+          "auth": "dual-token",
+          "summary": "question Bank Handouts retrieve."
+        },
+        {
+          "operationId": "update",
+          "callPath": "questionBankHandouts.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/question_bank/handouts/{handoutId}",
+          "auth": "dual-token",
+          "summary": "question Bank Handouts update."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "questionBankHandouts.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/question_bank/handouts/{handoutId}",
+          "auth": "dual-token",
+          "summary": "question Bank Handouts delete."
+        }
+      ]
+    },
+    {
+      "name": "questionBankPapers",
+      "tag": "questionBankPapers",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "questionBankPapers.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/papers",
+          "auth": "dual-token",
+          "summary": "question Bank Papers list."
+        },
+        {
+          "operationId": "create",
+          "callPath": "questionBankPapers.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/papers",
+          "auth": "dual-token",
+          "summary": "question Bank Papers create."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "questionBankPapers.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/papers/{paperId}",
+          "auth": "dual-token",
+          "summary": "question Bank Papers retrieve."
+        },
+        {
+          "operationId": "update",
+          "callPath": "questionBankPapers.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/question_bank/papers/{paperId}",
+          "auth": "dual-token",
+          "summary": "question Bank Papers update."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "questionBankPapers.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/question_bank/papers/{paperId}",
+          "auth": "dual-token",
+          "summary": "question Bank Papers delete."
+        },
+        {
+          "operationId": "archive",
+          "callPath": "questionBankPapers.archive",
+          "action": "archive",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/papers/{paperId}/archive",
+          "auth": "dual-token",
+          "summary": "question Bank Papers archive."
+        }
+      ]
+    },
+    {
+      "name": "questionBankQuestions",
+      "tag": "questionBankQuestions",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "questionBankQuestions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/questions",
+          "auth": "dual-token",
+          "summary": "question Bank Questions list."
+        },
+        {
+          "operationId": "create",
+          "callPath": "questionBankQuestions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/questions",
+          "auth": "dual-token",
+          "summary": "question Bank Questions create."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "questionBankQuestions.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/questions/{questionId}",
+          "auth": "dual-token",
+          "summary": "question Bank Questions retrieve."
+        },
+        {
+          "operationId": "update",
+          "callPath": "questionBankQuestions.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/question_bank/questions/{questionId}",
+          "auth": "dual-token",
+          "summary": "question Bank Questions update."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "questionBankQuestions.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/question_bank/questions/{questionId}",
+          "auth": "dual-token",
+          "summary": "question Bank Questions delete."
+        },
+        {
+          "operationId": "import",
+          "callPath": "questionBankQuestions.import",
+          "action": "import",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/questions/import",
+          "auth": "dual-token",
+          "summary": "question Bank Questions import."
+        },
+        {
+          "operationId": "batchUpdate",
+          "callPath": "questionBankQuestions.batchUpdate",
+          "action": "batchUpdate",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/questions/batch_update",
+          "auth": "dual-token",
+          "summary": "question Bank Questions batch Update."
+        },
+        {
+          "operationId": "batchDelete",
+          "callPath": "questionBankQuestions.batchDelete",
+          "action": "batchDelete",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/question_bank/questions/batch_delete",
+          "auth": "dual-token",
+          "summary": "question Bank Questions batch Delete."
+        }
+      ]
+    },
+    {
+      "name": "questionBankTaxonomy",
+      "tag": "questionBankTaxonomy",
+      "operations": [
+        {
+          "operationId": "retrieve",
+          "callPath": "questionBankTaxonomy.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/question_bank/taxonomy",
+          "auth": "dual-token",
+          "summary": "question Bank Taxonomy retrieve."
+        }
+      ]
+    },
+    {
+      "name": "studioCourses",
+      "tag": "studioCourses",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "studioCourses.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/studio/courses",
+          "auth": "dual-token",
+          "summary": "studio Courses list."
+        },
+        {
+          "operationId": "create",
+          "callPath": "studioCourses.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/studio/courses",
+          "auth": "dual-token",
+          "summary": "studio Courses create."
+        },
+        {
+          "operationId": "retrieve",
+          "callPath": "studioCourses.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/studio/courses/{courseId}",
+          "auth": "dual-token",
+          "summary": "studio Courses retrieve."
+        },
+        {
+          "operationId": "update",
+          "callPath": "studioCourses.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/studio/courses/{courseId}",
+          "auth": "dual-token",
+          "summary": "studio Courses update."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "studioCourses.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/studio/courses/{courseId}",
+          "auth": "dual-token",
+          "summary": "studio Courses delete."
+        },
+        {
+          "operationId": "submit",
+          "callPath": "studioCourses.submit",
+          "action": "submit",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/studio/courses/{courseId}/submit",
+          "auth": "dual-token",
+          "summary": "studio Courses submit."
+        },
+        {
+          "operationId": "withdraw",
+          "callPath": "studioCourses.withdraw",
+          "action": "withdraw",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/studio/courses/{courseId}/withdraw",
+          "auth": "dual-token",
+          "summary": "studio Courses withdraw."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/course-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-course-app-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node --test scripts/course-workspace-boundary.test.mjs",
+      "powershell -ExecutionPolicy Bypass -File sdks/sdkwork-course-app-sdk/bin/generate-sdk.ps1 -Languages typescript",
+      "node sdks/sdkwork-course-app-sdk/sdkwork-course-app-sdk-typescript/generated/server-openapi/bin/publish-core.mjs --language typescript --project-dir sdks/sdkwork-course-app-sdk/sdkwork-course-app-sdk-typescript/generated/server-openapi --action check",
+      "node sdks/sdkwork-course-app-sdk/sdkwork-course-app-sdk-typescript/generated/server-openapi/bin/publish-core.mjs --language typescript --project-dir sdks/sdkwork-course-app-sdk/sdkwork-course-app-sdk-typescript/generated/server-openapi --action build"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
