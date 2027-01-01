@@ -6,6 +6,7 @@
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "scripts": {
+    "prod": "node ../sdkwork-specs/tools/oem-browser-online-dev.mjs --root . --deployment-profile cloud --environment production",
     "mock:live": "node scripts/mock-live-demo.mjs",
     "mock:live:pc": "node scripts/mock-live-demo.mjs --vite",
     "stop": "pnpm exec sdkwork-app stop",
